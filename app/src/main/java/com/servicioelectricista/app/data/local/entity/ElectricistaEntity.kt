@@ -14,5 +14,5 @@ data class ElectricistaEntity(
     val tarifaHora: Double,
     val disponible: Boolean = true,
     val fotoUri: String?,
-    val fechaRegistro: Long = System.currentTimeMillis()
+    val fechaRegistro: Long = 0
 )

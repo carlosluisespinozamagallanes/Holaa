@@ -10,5 +10,5 @@ data class ClienteEntity(
     val telefono: String,
     val email: String?,
     val direccion: String,
-    val fechaRegistro: Long = System.currentTimeMillis()
+    val fechaRegistro: Long = 0
 )

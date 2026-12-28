@@ -37,5 +37,5 @@ data class CitaEntity(
     val monto: Double = 0.0,
     val direccionServicio: String = "",
     val notas: String? = null,
-    val fechaCreacion: Long = System.currentTimeMillis()
+    val fechaCreacion: Long = 0
 )
