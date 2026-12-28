@@ -43,7 +43,7 @@ object Screens {
 fun AppNavigation() {
     val navController = rememberNavController()
     ServicioElectricistaTheme {
-        Scaffold { padding ->
+        Scaffold { padding: androidx.compose.ui.unit.PaddingValues ->
             NavHost(
                 navController = navController,
                 startDestination = Screens.Login,
