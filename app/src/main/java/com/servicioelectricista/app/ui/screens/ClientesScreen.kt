@@ -32,7 +32,6 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.servicioelectricista.app.ui.navigation.Screens
 import com.servicioelectricista.app.ui.viewmodel.ClientesViewModel
-import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.People
@@ -57,7 +56,7 @@ fun ClientesScreen(
                 actions = {
                     IconButton(onClick = { navController.navigate("${Screens.ClienteForm}/0") }) {
                         Icon(
-                            imageVector = Icons.Default.People,
+                            imageVector = People,
                             contentDescription = strNuevoCliente
                         )
                     }
@@ -70,7 +69,7 @@ fun ClientesScreen(
                 containerColor = MaterialTheme.colorScheme.primary
             ) {
                 Icon(
-                    imageVector = Icons.Default.Add,
+                    imageVector = Add,
                     contentDescription = strNuevoCliente
                 )
             }
