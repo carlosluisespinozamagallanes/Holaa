@@ -1,11 +1,15 @@
 package com.servicioelectricista.app.data.local.dao
 
 import androidx.room.Dao
+import androidx.room.Embedded
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Relation
 import androidx.room.Update
 import com.servicioelectricista.app.data.local.entity.CitaEntity
+import com.servicioelectricista.app.data.local.entity.ClienteEntity
+import com.servicioelectricista.app.data.local.entity.ServicioEntity
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -29,22 +33,13 @@ interface CitaDao {
     @Query("SELECT * FROM cita WHERE id = :id")
     suspend fun getById(id: Int): CitaEntity?
 
-    @Query("""
-        SELECT c.*, cl.nombre AS clienteNombre, cl.telefono AS clienteTelefono,
-               cl.direccion AS clienteDireccion, s.nombre AS servicioNombre, s.precioBase AS servicioPrecio
-        FROM cita c
-        JOIN cliente cl ON c.clienteId = cl.id
-        JOIN servicio s ON c.servicioId = s.id
-        ORDER BY c.fechaHora DESC
-    """)
-    fun getConDetalles(): Flow<List<CitaConDetalle>>
-
-    data class CitaConDetalle(
-        val cita: CitaEntity,
-        val clienteNombre: String,
-        val clienteTelefono: String,
-        val clienteDireccion: String,
-        val servicioNombre: String,
-        val servicioPrecio: Double
-    )
+    fun getConDetalles(): Flow<List<CitaConDetalleRoom>>
 }
+
+data class CitaConDetalleRoom(
+    @Embedded val cita: CitaEntity,
+    @Relation(parentColumn = "id", entityColumn = "clienteId")
+    val cliente: ClienteEntity,
+    @Relation(parentColumn = "id", entityColumn = "servicioId")
+    val servicio: ServicioEntity
+)

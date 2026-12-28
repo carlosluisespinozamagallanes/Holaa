@@ -1,15 +1,15 @@
 package com.servicioelectricista.app.data.repository
 
 import com.servicioelectricista.app.data.local.dao.CitaDao
+import com.servicioelectricista.app.data.local.dao.CitaConDetalleRoom
 import com.servicioelectricista.app.data.local.entity.CitaEntity
 import com.servicioelectricista.app.domain.model.Cita
 import com.servicioelectricista.app.domain.model.CitaConDetalle
 import com.servicioelectricista.app.domain.repository.CitaRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import javax.inject.Inject
 
-class CitaRepositoryImpl @Inject constructor(
+class CitaRepositoryImpl @javax.inject.Inject constructor(
     private val dao: CitaDao
 ) : CitaRepository {
 
@@ -57,12 +57,12 @@ class CitaRepositoryImpl @Inject constructor(
         fechaCreacion = c.fechaCreacion
     )
 
-    private fun toDomain(d: CitaDao.CitaConDetalle) = CitaConDetalle(
+    private fun toDomain(d: CitaConDetalleRoom) = CitaConDetalle(
         cita = toDomain(d.cita),
-        clienteNombre = d.clienteNombre,
-        clienteTelefono = d.clienteTelefono,
-        clienteDireccion = d.clienteDireccion,
-        servicioNombre = d.servicioNombre,
-        servicioPrecio = d.servicioPrecio
+        clienteNombre = d.cliente.nombre,
+        clienteTelefono = d.cliente.telefono,
+        clienteDireccion = d.cliente.direccion,
+        servicioNombre = d.servicio.nombre,
+        servicioPrecio = d.servicio.precioBase
     )
 }
