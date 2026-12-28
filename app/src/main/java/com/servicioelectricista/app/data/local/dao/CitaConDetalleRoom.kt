@@ -8,8 +8,8 @@ import com.servicioelectricista.app.data.local.entity.ServicioEntity
 
 data class CitaConDetalleRoom(
     @Embedded val cita: CitaEntity,
-    @Relation(parentColumn = "id", entityColumn = "clienteId")
+    @Relation(parentColumn = "clienteId", entityColumn = "id")
     val cliente: ClienteEntity,
-    @Relation(parentColumn = "id", entityColumn = "servicioId")
+    @Relation(parentColumn = "servicioId", entityColumn = "id")
     val servicio: ServicioEntity
 )
