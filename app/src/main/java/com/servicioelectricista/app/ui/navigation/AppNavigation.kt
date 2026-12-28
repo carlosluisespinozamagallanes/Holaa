@@ -44,11 +44,11 @@ object Screens {
 fun AppNavigation() {
     val navController = rememberNavController()
     ServicioElectricistaTheme {
-        Scaffold { padding: PaddingValues ->
+        Scaffold {
             NavHost(
                 navController = navController,
                 startDestination = Screens.Login,
-                modifier = androidx.compose.ui.Modifier.padding(padding)
+                modifier = androidx.compose.ui.Modifier.fillMaxSize()
             ) {
                 composable(Screens.Login) { LoginScreen(navController) }
                 composable(Screens.Dashboard) {
