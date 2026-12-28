@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -23,7 +22,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.OptIn
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -38,6 +36,10 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.servicioelectricista.app.ui.navigation.Screens
 import com.servicioelectricista.app.ui.viewmodel.DashboardViewModel
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material.icons.filled.CalendarToday
+import androidx.compose.material.icons.filled.AccessTime
+import androidx.compose.material.icons.filled.AttachMoney
 import androidx.compose.material.icons.filled.NavigateNext as NavigateNextIcon
 import androidx.compose.ui.graphics.vector.ImageVector
 
@@ -72,7 +74,7 @@ fun DashboardScreen(
         ) {
             Text(
                 text = stringResource(id = com.servicioelectricista.app.R.string.panel),
-                style = androidx.compose.material3.TextStyle(
+                style = TextStyle(
                     fontSize = 28.sp, fontWeight = FontWeight.Bold
                 )
             )
@@ -90,13 +92,15 @@ fun DashboardScreen(
                     titulo = stringResource(id = com.servicioelectricista.app.R.string.citas_hoy),
                     valor = uiState.citasHoy.size.toString(),
                     icon = Icons.Filled.CalendarToday,
-                    color = MaterialTheme.colorScheme.primary
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.weight(1f)
                 )
                 ResumenTarjeta(
                     titulo = stringResource(id = com.servicioelectricista.app.R.string.pendientes),
                     valor = uiState.citasPendientes.toString(),
                     icon = Icons.Filled.AccessTime,
-                    color = MaterialTheme.colorScheme.secondary
+                    color = MaterialTheme.colorScheme.secondary,
+                    modifier = Modifier.weight(1f)
                 )
                 ResumenTarjeta(
                     titulo = stringResource(id = com.servicioelectricista.app.R.string.ingresos_mes),
@@ -105,7 +109,8 @@ fun DashboardScreen(
                             .format(uiState.ingresosMes)
                     }",
                     icon = Icons.Filled.AttachMoney,
-                    color = androidx.compose.ui.graphics.Color(0xFF03A9F4)
+                    color = androidx.compose.ui.graphics.Color(0xFF03A9F4),
+                    modifier = Modifier.weight(1f)
                 )
             }
 
@@ -164,14 +169,15 @@ fun ResumenTarjeta(
     titulo: String,
     valor: String,
     icon: ImageVector,
-    color: androidx.compose.ui.graphics.Color
+    color: androidx.compose.ui.graphics.Color,
+    modifier: Modifier = Modifier
 ) {
     Card(
-        modifier = Modifier.weight(1f).padding(4.dp),
+        modifier = modifier.padding(4.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         androidx.compose.foundation.layout.Row(
-            modifier = androidx.compose.foundation.layout.RowModifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
             androidx.compose.material3.Icon(
@@ -181,8 +187,8 @@ fun ResumenTarjeta(
                 modifier = Modifier.padding(12.dp)
             )
             Column(modifier = Modifier.weight(1f).padding(12.dp)) {
-                Text(text = titulo, style = MaterialTheme.typography.caption)
-                Text(text = valor, style = MaterialTheme.typography.titleLarge?.let { it } ?: androidx.compose.material3.TextStyle(fontSize = 18.sp, fontWeight = FontWeight.Bold))
+                Text(text = titulo, style = MaterialTheme.typography.bodySmall)
+                Text(text = valor, style = MaterialTheme.typography.titleLarge?.let { it } ?: TextStyle(fontSize = 18.sp, fontWeight = FontWeight.Bold))
             }
         }
     }
@@ -203,8 +209,8 @@ fun CitaResumenItem(
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         androidx.compose.foundation.layout.Row(
-            modifier = androidx.compose.foundation.layout.RowModifier.padding(12.dp),
-            verticalAlignment = androidx.compose.foundation.layout.RowScope.Alignment.CenterVertically
+            modifier = Modifier.padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
@@ -218,7 +224,7 @@ fun CitaResumenItem(
                 )
                 Text(
                     text = formatearFecha(cita.cita.fechaHora),
-                    style = MaterialTheme.typography.caption
+                    style = MaterialTheme.typography.bodySmall
                 )
             }
             Text(
