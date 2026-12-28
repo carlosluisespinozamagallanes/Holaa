@@ -1,0 +1,74 @@
+<resources>
+    <string name="app_name">Servicio Eléctrico</string>
+
+    <!-- Login / perfil electricista -->
+    <string name="login_subtitle">Regístrate como electricista para comenzar a recibir solicitudes.</string>
+    <string name="perfil_electricista">Perfil del electricista</string>
+    <string name="nombre">Nombre</string>
+    <string name="telefono">Teléfono</string>
+    <string name="email">Correo electrónico</string>
+    <string name="especialidades">Especialidades (ej. instalación, reparación, tableros)</string>
+    <string name="zona_cobertura">Zona de cobertura</string>
+    <string name="tarifa_hora">Tarifa por hora</string>
+    <string name="guardando">Guardando…</string>
+    <string name="registrar">Registrarme</string>
+    <string name="ya_registrado">Ya tienes un perfil registrado.</string>
+    <string name="ir_al_panel">Ir al panel</string>
+
+    <!-- Dashboard -->
+    <string name="panel">Panel de control</string>
+    <string name="resumen_dia">Resumen de hoy</string>
+    <string name="citas_hoy">Citas hoy</string>
+    <string name="pendientes">Pendientes</string>
+    <string name="ingresos_mes">Ingresos del mes</string>
+    <string name="citas_hoy_lista">Citas de hoy</string>
+    <string name="sin_citas_hoy">No tienes citas programadas para hoy.</string>
+    <string name="ver_todas_citas">Ver todas las citas</string>
+    <string name="gestionar_servicios">Gestionar servicios</string>
+
+    <!-- Citas -->
+    <string name="citas">Citas</string>
+    <string name="servicios">Servicios</string>
+    <string name="nuevo_cliente">Nuevo cliente</string>
+    <string name="agenda">Agenda de citas</string>
+    <string name="todas">Todas</string>
+    <string name="aceptadas">Aceptadas</string>
+    <string name="completadas">Completadas</string>
+    <string name="sin_citas">No hay citas con este filtro.</string>
+    <string name="aceptar">Aceptar</string>
+    <string name="completar">Completar</string>
+    <string name="cancelar">Cancelar</string>
+
+    <!-- Detalle de cita -->
+    <string name="detalle_cita">Detalle de la cita</string>
+    <string name="registrar_pago">Registrar pago</string>
+    <string name="monto">Monto</string>
+    <string name="metodo_pago">Método de pago</string>
+    <string name="cita_no_encontrada">Cita no encontrada.</string>
+    <string name="pagos">Pagos</string>
+    <string name="sin_pagos">Sin pagos registrados.</string>
+
+    <!-- Catálogo de servicios -->
+    <string name="catalogo_servicios">Catálogo de servicios</string>
+    <string name="nuevo_servicio">Nuevo servicio</string>
+    <string name="sin_servicios">No hay servicios registrados.</string>
+    <string name="editar_servicio">Editar servicio</string>
+    <string name="descripcion">Descripción</string>
+    <string name="precio_base">Precio base</string>
+    <string name="duracion_minutos">Duración (minutos)</string>
+    <string name="activo">Activo</string>
+
+    <!-- Clientes -->
+    <string name="clientes">Clientes</string>
+    <string name="listado_clientes">Listado de clientes</string>
+    <string name="sin_clientes">No hay clientes registrados.</string>
+    <string name="editar_cliente">Editar cliente</string>
+    <string name="direccion">Dirección</string>
+
+    <!-- Comunes -->
+    <string name="guardar">Guardar</string>
+    <string name="perfil">Perfil</string>
+    <string name="datos_electricista">Datos del electricista</string>
+    <string name="disponible">¿Disponible para nuevos servicios?</string>
+
+</resources>

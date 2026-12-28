@@ -1,0 +1,7 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base theme aplicado a la Activity; la UI real se define en Compose con ServicioElectricistaTheme. -->
+    <style name="Theme.ServicioElectricista" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:statusBarColor" tools:targetApi="l">#FFC107</item>
+    </style>
+</resources>

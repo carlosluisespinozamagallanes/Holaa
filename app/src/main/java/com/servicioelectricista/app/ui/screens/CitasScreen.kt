@@ -1,0 +1,246 @@
+package com.servicioelectricista.app.ui.screens
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonGroup
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import com.servicioelectricista.app.ui.navigation.Screens
+import com.servicioelectricista.app.ui.viewmodel.CitasViewModel
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add as AddIcon
+import androidx.compose.material.icons.filled.Delete as DeleteIcon
+import androidx.compose.material.icons.filled.List as ListIcon
+
+@Composable
+fun CitasScreen(
+    navController: androidx.navigation.compose.NavHostController,
+    viewModel: CitasViewModel = hiltViewModel()
+) {
+    val context = LocalContext.current
+    val uiState by viewModel.uiState
+
+    val strCitas = stringResource(id = com.servicioelectricista.app.R.string.citas, context = context)
+    val strServicios = stringResource(id = com.servicioelectricista.app.R.string.servicios, context = context)
+    val strNuevoCliente = stringResource(id = com.servicioelectricista.app.R.string.nuevo_cliente, context = context)
+    val strAgenda = stringResource(id = com.servicioelectricista.app.R.string.agenda, context = context)
+    val strTodas = stringResource(id = com.servicioelectricista.app.R.string.todas, context = context)
+    val strPendientes = stringResource(id = com.servicioelectricista.app.R.string.pendientes, context = context)
+    val strAceptadas = stringResource(id = com.servicioelectricista.app.R.string.aceptadas, context = context)
+    val strCompletadas = stringResource(id = com.servicioelectricista.app.R.string.completadas, context = context)
+    val strSinCitas = stringResource(id = com.servicioelectricista.app.R.string.sin_citas, context = context)
+    val strAceptar = stringResource(id = com.servicioelectricista.app.R.string.aceptar, context = context)
+    val strCompletar = stringResource(id = com.servicioelectricista.app.R.string.completar, context = context)
+    val strCancelar = stringResource(id = com.servicioelectricista.app.R.string.cancelar, context = context)
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(strCitas) },
+                actions = {
+                    IconButton(onClick = { navController.navigate(Screens.Servicios) }) {
+                        Icon(
+                            imageVector = Icons.Default.List,
+                            contentDescription = strServicios
+                        )
+                    }
+                }
+            )
+        },
+        floatingActionButton = {
+            androidx.compose.material3.FloatingActionButton(
+                onClick = { navController.navigate(Screens.Clientes) },
+                containerColor = MaterialTheme.colorScheme.primary
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Add,
+                    contentDescription = strNuevoCliente
+                )
+            }
+        }
+    ) { padding ->
+        Column(modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp)) {
+            Text(
+                text = strAgenda,
+                style = androidx.compose.material3.TextStyle(fontSize = 28.sp, fontWeight = FontWeight.Bold)
+            )
+
+            SegmentedButtonGroup(
+                selectedValue = uiState.filtroEstado,
+                onValueChange = { viewModel.cambiarFiltro(it) },
+                modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)
+            ) {
+                SegmentedButton(
+                    value = "TODAS",
+                    onClick = { viewModel.cambiarFiltro("TODAS") },
+                    modifier = Modifier.width(100.dp)
+                ) {
+                    Text(text = strTodas)
+                }
+                SegmentedButton(
+                    value = "PENDIENTE",
+                    onClick = { viewModel.cambiarFiltro("PENDIENTE") },
+                    modifier = Modifier.width(100.dp)
+                ) {
+                    Text(text = strPendientes)
+                }
+                SegmentedButton(
+                    value = "ACEPTADA",
+                    onClick = { viewModel.cambiarFiltro("ACEPTADA") },
+                    modifier = Modifier.width(100.dp)
+                ) {
+                    Text(text = strAceptadas)
+                }
+                SegmentedButton(
+                    value = "COMPLETADA",
+                    onClick = { viewModel.cambiarFiltro("COMPLETADA") },
+                    modifier = Modifier.width(100.dp)
+                ) {
+                    Text(text = strCompletadas)
+                }
+            }
+
+            if (uiState.isLoading) {
+                CircularProgressIndicator(
+                    modifier = Modifier.align(alignment = Alignment.Center)
+                )
+            } else {
+                uiState.mensaje?.let {
+                    Text(
+                        text = it,
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.padding(bottom = 8.dp)
+                    )
+                }
+
+                if (uiState.citas.isEmpty()) {
+                    Text(
+                        text = strSinCitas,
+                        style = MaterialTheme.typography.body,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.align(alignment = Alignment.CenterHorizontally).padding(top = 24.dp)
+                    )
+                } else {
+                    LazyColumn(
+                        modifier = Modifier.fillMaxWeight(1f)
+                    ) {
+                        items(items = uiState.citas, key = { it.cita.id }) { citaDetalle ->
+                            CitaItemAdmin(
+                                context = context,
+                                cita = citaDetalle,
+                                onClick = { navController.navigate("${Screens.CitaDetail}/${citaDetalle.cita.id}") },
+                                onAceptar = { viewModel.aceptarCita(citaDetalle.cita.id) },
+                                onCompletar = { viewModel.completarCita(citaDetalle.cita.id) },
+                                onCancelar = { viewModel.cancelarCita(citaDetalle.cita.id) },
+                                onEliminar = { viewModel.eliminarCita(citaDetalle.cita.id) },
+                                strAceptar = strAceptar,
+                                strCompletar = strCompletar,
+                                strCancelar = strCancelar
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun CitaItemAdmin(
+    context: android.content.Context,
+    cita: com.servicioelectricista.app.domain.model.CitaConDetalle,
+    onClick: () -> Unit,
+    onAceptar: () -> Unit,
+    onCompletar: () -> Unit,
+    onCancelar: () -> Unit,
+    onEliminar: () -> Unit,
+    strAceptar: String,
+    strCompletar: String,
+    strCancelar: String
+) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 4.dp, vertical = 4.dp)
+            .clickable { onClick() },
+        elevation = 1.dp
+    ) {
+        androidx.compose.foundation.layout.Row(
+            modifier = androidx.compose.foundation.layout.RowModifier
+                .padding(12.dp)
+                .fillMaxWidth(),
+            verticalAlignment = androidx.compose.foundation.layout.RowScope.Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(text = cita.clienteNombre, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    text = cita.clienteDireccion,
+                    style = MaterialTheme.typography.body,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1
+                )
+                Text(
+                    text = "${cita.servicioNombre} · ${cita.servicioPrecio.toString()}",
+                    style = MaterialTheme.typography.caption
+                )
+            }
+            Row(
+                modifier = Modifier.padding(start = 8.dp),
+                horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(4.dp)
+            ) {
+                when (cita.cita.estado) {
+                    "PENDIENTE" -> {
+                        Button(onClick = onAceptar, colors = ButtonDefaults.outlinedButtonColors()) {
+                            Text(text = strAceptar)
+                        }
+                        Button(onClick = onCancelar, colors = ButtonDefaults.outlinedButtonColors()) {
+                            Text(text = strCancelar)
+                        }
+                    }
+                    "ACEPTADA" -> {
+                        Button(onClick = onCompletar, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)) {
+                            Text(text = strCompletar)
+                        }
+                        Button(onClick = onCancelar, colors = ButtonDefaults.outlinedButtonColors()) {
+                            Text(text = strCancelar)
+                        }
+                    }
+                    else -> Text(
+                        text = cita.cita.estado,
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                IconButton(onClick = onEliminar) {
+                    Icon(
+                        imageVector = Icons.Default.Delete,
+                        contentDescription = null
+                    )
+                }
+            }
+        }
+    }
+}
