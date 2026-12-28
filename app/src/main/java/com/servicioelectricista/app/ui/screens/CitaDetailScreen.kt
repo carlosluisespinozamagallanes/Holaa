@@ -33,7 +33,6 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.servicioelectricista.app.ui.navigation.Screens
 import com.servicioelectricista.app.ui.viewmodel.CitaDetailViewModel
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.AccessTime as AccessTimeIcon
 
 @Composable
@@ -70,7 +69,7 @@ fun CitaDetailScreen(
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
                         Icon(
-                            imageVector = ArrowBack,
+                            imageVector = Icons.Filled.ArrowBack,
                             contentDescription = null
                         )
                     }
@@ -141,7 +140,7 @@ fun CitaDetailScreen(
                             label = { Text(strMonto) },
                             modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)
                         )
-                        Text(text = strMetodo, style = MaterialTheme.typography.caption, modifier = Modifier.padding(bottom = 8.dp))
+                        Text(text = strMetodo, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(bottom = 8.dp))
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(4.dp)
@@ -166,7 +165,7 @@ fun CitaDetailScreen(
                             Text(text = strPagar)
                         }
                         uiState.mensaje?.let {
-                            Text(text = it, style = MaterialTheme.typography.caption, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 8.dp))
+                            Text(text = it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 8.dp))
                         }
                     }
                 }
