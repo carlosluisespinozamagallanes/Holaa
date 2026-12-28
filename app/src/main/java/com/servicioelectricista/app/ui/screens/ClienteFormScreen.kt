@@ -3,6 +3,7 @@ package com.servicioelectricista.app.ui.screens
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxWeight
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -25,8 +26,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.servicioelectricista.app.ui.navigation.Screens
 import com.servicioelectricista.app.ui.viewmodel.ClienteFormViewModel
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.Save
+import androidx.compose.material.icons.Icons
 
 @Composable
 fun ClienteFormScreen(
@@ -48,7 +48,7 @@ fun ClienteFormScreen(
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
                         Icon(
-                            imageVector = ArrowBack,
+                            imageVector = Icons.Default.ArrowBack,
                             contentDescription = null
                         )
                     }
@@ -56,7 +56,7 @@ fun ClienteFormScreen(
                 actions = {
                     IconButton(onClick = { viewModel.guardar() }) {
                         Icon(
-                            imageVector = Save,
+                            imageVector = Icons.Default.Save,
                             contentDescription = stringResource(id = com.servicioelectricista.app.R.string.guardar)
                         )
                     }
@@ -89,7 +89,7 @@ fun ClienteFormScreen(
                         value = uiState.direccion,
                         onValueChange = { viewModel.onDireccionChanged(it) },
                         label = { Text(stringResource(id = com.servicioelectricista.app.R.string.direccion)) },
-                        modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)
+                        modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp).fillMaxWeight()
                     )
                     uiState.error?.let {
                         Text(text = it, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(top = 8.dp))

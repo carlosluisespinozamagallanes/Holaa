@@ -29,9 +29,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.servicioelectricista.app.ui.navigation.Screens
 import com.servicioelectricista.app.ui.viewmodel.ClientesViewModel
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add as AddIcon
-import androidx.compose.material.icons.filled.Delete as DeleteIcon
-import androidx.compose.material.icons.filled.People as PeopleIcon
+import androidx.compose.material.icons.Icons
 
 @Composable
 fun ClientesScreen(
@@ -93,7 +91,7 @@ fun ClientesScreen(
                     )
                 } else {
                     LazyColumn(
-                        modifier = Modifier.fillMaxWeight(1f)
+                        modifier = Modifier.fillMaxWeight()
                     ) {
                         items(items = uiState.clientes, key = { it.id }) { cliente ->
                             ClienteItem(

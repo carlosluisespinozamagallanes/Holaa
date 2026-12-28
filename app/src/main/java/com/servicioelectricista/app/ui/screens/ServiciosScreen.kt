@@ -3,6 +3,7 @@ package com.servicioelectricista.app.ui.screens
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWeight
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -69,7 +70,7 @@ fun ServiciosScreen(
             }
         }
     ) { padding ->
-        Column(modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp)) {
+        Column(modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp).fillMaxWeight()) {
             Text(
                 text = stringResource(id = com.servicioelectricista.app.R.string.catalogo_servicios),
                 style = androidx.compose.material3.TextStyle(fontSize = 28.sp, fontWeight = FontWeight.Bold)

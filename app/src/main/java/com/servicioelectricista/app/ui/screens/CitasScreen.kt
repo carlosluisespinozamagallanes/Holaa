@@ -34,9 +34,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.servicioelectricista.app.ui.navigation.Screens
 import com.servicioelectricista.app.ui.viewmodel.CitasViewModel
-import androidx.compose.material.icons.filled.List
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.Icons
 
 @Composable
 fun CitasScreen(
@@ -66,7 +64,7 @@ fun CitasScreen(
                 actions = {
                     IconButton(onClick = { navController.navigate(Screens.Servicios) }) {
                         Icon(
-                            imageVector = List,
+                            imageVector = Icons.Default.List,
                             contentDescription = strServicios
                         )
                     }
@@ -79,7 +77,7 @@ fun CitasScreen(
                 containerColor = MaterialTheme.colorScheme.primary
             ) {
                 Icon(
-                    imageVector = Add,
+                    imageVector = Icons.Default.Add,
                     contentDescription = strNuevoCliente
                 )
             }
@@ -237,7 +235,7 @@ fun CitaItemAdmin(
                 }
                 IconButton(onClick = onEliminar) {
                     Icon(
-                        imageVector = Delete,
+                        imageVector = Icons.Default.Delete,
                         contentDescription = null
                     )
                 }
