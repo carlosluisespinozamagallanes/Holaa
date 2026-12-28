@@ -42,7 +42,7 @@ fun CitaDetailScreen(
     citaId: String?
 ) {
     val context = LocalContext.current
-    val uiState by viewModel.uiState
+    val uiState = viewModel.uiState.collectAsState().value
 
     val strDetalle = stringResource(id = com.servicioelectricista.app.R.string.detalle_cita, context = context)
     val strPagar = stringResource(id = com.servicioelectricista.app.R.string.registrar_pago, context = context)
