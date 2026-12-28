@@ -35,7 +35,7 @@ class ServiciosViewModel @Inject constructor(
             val servicios = servicioRepository.getActivos().first()
             _uiState.update { it.copy(servicios = servicios, isLoading = false) }
         } catch (e: Exception) {
-            _uiState.update { state -> state.copy(mensaje = "Error al cargar servicios", isLoading = false) }
+            _uiState.update { state: ServiciosUiState -> state.copy(mensaje = "Error al cargar servicios", isLoading = false) }
         }
     }
 
