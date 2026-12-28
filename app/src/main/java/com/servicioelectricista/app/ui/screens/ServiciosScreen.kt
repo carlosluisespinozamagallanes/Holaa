@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -21,7 +20,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.OptIn
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -136,10 +134,10 @@ fun ServicioItem(
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         androidx.compose.foundation.layout.Row(
-            modifier = androidx.compose.foundation.layout.RowModifier
+            modifier = Modifier
                 .padding(12.dp)
                 .fillMaxWidth(),
-            verticalAlignment = androidx.compose.foundation.layout.RowScope.Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(text = servicio.nombre, style = MaterialTheme.typography.titleMedium)
@@ -160,14 +158,14 @@ fun ServicioItem(
             ) {
                 IconButton(onClick = onToggle) {
                     Icon(
-                        imageVector = if (servicio.activo) CheckCircle else CheckCircleOutline,
+                        imageVector = if (servicio.activo) Icons.Filled.CheckCircle else Icons.Filled.CheckCircleOutline,
                         contentDescription = null,
                         tint = if (servicio.activo) androidx.compose.ui.graphics.Color(0xFF2E7D32) else androidx.compose.ui.graphics.Color(0xFF000000)
                     )
                 }
                 IconButton(onClick = onEliminar) {
                     Icon(
-                        imageVector = Delete,
+                        imageVector = Icons.Filled.Delete,
                         contentDescription = null
                     )
                 }

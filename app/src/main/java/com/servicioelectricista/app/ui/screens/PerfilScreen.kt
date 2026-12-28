@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -20,9 +19,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.OptIn
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -52,7 +51,7 @@ fun PerfilScreen(
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
                         Icon(
-                            imageVector = ArrowBack,
+                            imageVector = Icons.Filled.ArrowBack,
                             contentDescription = null
                         )
                     }
@@ -60,7 +59,7 @@ fun PerfilScreen(
                 actions = {
                     IconButton(onClick = { viewModel.guardar() }) {
                         Icon(
-                            imageVector = Save,
+                            imageVector = Icons.Filled.Save,
                             contentDescription = stringResource(id = com.servicioelectricista.app.R.string.guardar)
                         )
                     }
@@ -115,7 +114,7 @@ fun PerfilScreen(
                         )
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = androidx.compose.foundation.layout.RowScope.Alignment.CenterVertically
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
                                 text = stringResource(id = com.servicioelectricista.app.R.string.disponible),
