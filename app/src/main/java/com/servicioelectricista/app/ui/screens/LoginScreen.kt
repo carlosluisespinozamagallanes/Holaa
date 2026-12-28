@@ -61,7 +61,7 @@ fun LoginScreen(navController: androidx.navigation.NavHostController) {
             )
             Text(
                 text = stringResource(id = com.servicioelectricista.app.R.string.login_subtitle),
-                style = MaterialTheme.typography.body,
+                style = MaterialTheme.typography.bodyMedium,
                 color = color.onSurfaceVariant,
                 modifier = Modifier.padding(bottom = 24.dp)
             )
@@ -70,7 +70,7 @@ fun LoginScreen(navController: androidx.navigation.NavHostController) {
                 Column(modifier = Modifier.padding(20.dp)) {
                     Text(
                         text = stringResource(id = com.servicioelectricista.app.R.string.perfil_electricista),
-                        style = MaterialTheme.typography.h2,
+                        style = MaterialTheme.typography.headlineMedium,
                         modifier = Modifier.padding(bottom = 16.dp)
                     )
 
@@ -136,7 +136,7 @@ fun LoginScreen(navController: androidx.navigation.NavHostController) {
             if (uiState.isRegistered) {
                 Text(
                     text = stringResource(id = com.servicioelectricista.app.R.string.ya_registrado),
-                    style = MaterialTheme.typography.caption,
+                    style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.padding(top = 16.dp)
                 )
                 Button(

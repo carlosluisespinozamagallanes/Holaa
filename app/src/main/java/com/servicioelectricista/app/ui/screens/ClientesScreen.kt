@@ -87,7 +87,7 @@ fun ClientesScreen(
                 if (uiState.clientes.isEmpty()) {
                     Text(
                         text = strSinClientes,
-                        style = MaterialTheme.typography.body,
+                        style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.align(alignment = Alignment.CenterHorizontally).padding(top = 24.dp)
                     )
@@ -132,13 +132,13 @@ fun ClienteItem(
                 Text(text = cliente.nombre, style = MaterialTheme.typography.titleMedium)
                 Text(
                     text = cliente.telefono,
-                    style = MaterialTheme.typography.body,
+                    style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1
                 )
                 Text(
                     text = cliente.direccion,
-                    style = MaterialTheme.typography.caption,
+                    style = MaterialTheme.typography.bodySmall,
                     maxLines = 1
                 )
             }

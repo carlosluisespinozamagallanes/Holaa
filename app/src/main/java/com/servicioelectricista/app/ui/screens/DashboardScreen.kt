@@ -72,7 +72,7 @@ fun DashboardScreen(
             )
             Text(
                 text = stringResource(id = com.servicioelectricista.app.R.string.resumen_dia),
-                style = MaterialTheme.typography.body,
+                style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.padding(bottom = 16.dp)
             )
 
@@ -105,14 +105,14 @@ fun DashboardScreen(
 
             Text(
                 text = stringResource(id = com.servicioelectricista.app.R.string.citas_hoy_lista),
-                style = MaterialTheme.typography.h2,
+                style = MaterialTheme.typography.headlineMedium,
                 modifier = Modifier.padding(top = 24.dp, bottom = 8.dp)
             )
 
             if (uiState.citasHoy.isEmpty()) {
                 Text(
                     text = stringResource(id = com.servicioelectricista.app.R.string.sin_citas_hoy),
-                    style = MaterialTheme.typography.body,
+                    style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             } else {
@@ -205,7 +205,7 @@ fun CitaResumenItem(
                 )
                 Text(
                     text = cita.servicioNombre,
-                    style = MaterialTheme.typography.body,
+                    style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
