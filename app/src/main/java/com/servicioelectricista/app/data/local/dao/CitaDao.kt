@@ -29,5 +29,6 @@ interface CitaDao {
     @Query("SELECT * FROM cita WHERE id = :id")
     suspend fun getById(id: Int): CitaEntity?
 
+    @Query("SELECT * FROM cita ORDER BY fechaHora DESC")
     fun getConDetalles(): Flow<List<CitaConDetalleRoom>>
 }
