@@ -14,11 +14,13 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.servicioelectricista.app.ui.navigation.Screens
 import com.servicioelectricista.app.ui.viewmodel.ClienteFormViewModel
@@ -28,21 +30,21 @@ import androidx.compose.material.icons.filled.Save as SaveIcon
 
 @Composable
 fun ClienteFormScreen(
-    navController: androidx.navigation.compose.NavHostController,
+    navController: androidx.navigation.NavHostController,
     viewModel: ClienteFormViewModel,
     clienteId: String?
 ) {
     val context = LocalContext.current
-    val uiState by viewModel.uiState
+    val uiState by viewModel.uiState.collectAsState()
 
-    val strNuevo = stringResource(id = com.servicioelectricista.app.R.string.nuevo_cliente, context = context)
+    val strNuevo = stringResource(id = com.servicioelectricista.app.R.string.nuevo_cliente)
 
     viewModel.cargar(clienteId)
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(if (clienteId == null || clienteId == "0") strNuevo else stringResource(id = com.servicioelectricista.app.R.string.editar_cliente, context = context)) },
+                title = { Text(if (clienteId == null || clienteId == "0") strNuevo else stringResource(id = com.servicioelectricista.app.R.string.editar_cliente)) },
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
                         Icon(
@@ -55,7 +57,7 @@ fun ClienteFormScreen(
                     IconButton(onClick = { viewModel.guardar() }) {
                         Icon(
                             imageVector = Icons.Default.Save,
-                            contentDescription = stringResource(id = com.servicioelectricista.app.R.string.guardar, context = context)
+                            contentDescription = stringResource(id = com.servicioelectricista.app.R.string.guardar)
                         )
                     }
                 }
@@ -68,25 +70,25 @@ fun ClienteFormScreen(
                     TextField(
                         value = uiState.nombre,
                         onValueChange = { viewModel.onNombreChanged(it) },
-                        label = { Text(stringResource(id = com.servicioelectricista.app.R.string.nombre, context = context)) },
+                        label = { Text(stringResource(id = com.servicioelectricista.app.R.string.nombre)) },
                         modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)
                     )
                     TextField(
                         value = uiState.telefono,
                         onValueChange = { viewModel.onTelefonoChanged(it) },
-                        label = { Text(stringResource(id = com.servicioelectricista.app.R.string.telefono, context = context)) },
+                        label = { Text(stringResource(id = com.servicioelectricista.app.R.string.telefono)) },
                         modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)
                     )
                     TextField(
                         value = uiState.email,
                         onValueChange = { viewModel.onEmailChanged(it) },
-                        label = { Text(stringResource(id = com.servicioelectricista.app.R.string.email, context = context)) },
+                        label = { Text(stringResource(id = com.servicioelectricista.app.R.string.email)) },
                         modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)
                     )
                     TextField(
                         value = uiState.direccion,
                         onValueChange = { viewModel.onDireccionChanged(it) },
-                        label = { Text(stringResource(id = com.servicioelectricista.app.R.string.direccion, context = context)) },
+                        label = { Text(stringResource(id = com.servicioelectricista.app.R.string.direccion)) },
                         modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)
                     )
                     uiState.error?.let {
@@ -102,9 +104,9 @@ fun ClienteFormScreen(
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
             ) {
                 if (uiState.isLoading) {
-                    Text(text = stringResource(id = com.servicioelectricista.app.R.string.guardando, context = context))
+                    Text(text = stringResource(id = com.servicioelectricista.app.R.string.guardando))
                 } else {
-                    Text(text = stringResource(id = com.servicioelectricista.app.R.string.guardar, context = context))
+                    Text(text = stringResource(id = com.servicioelectricista.app.R.string.guardar))
                 }
             }
         }

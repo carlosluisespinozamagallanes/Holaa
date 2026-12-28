@@ -5,7 +5,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
 // Regla: importar FontWeight desde androidx.compose.ui.text.font.FontWeight.
-val ElectricistaTypography = ElectricistaTypography(
+val DefaultElectricistaTypography = ElectricistaTypography(
     h1 = TextStyle(fontSize = 32.sp, fontWeight = FontWeight.Bold),
     h2 = TextStyle(fontSize = 24.sp, fontWeight = FontWeight.SemiBold),
     body = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Normal),

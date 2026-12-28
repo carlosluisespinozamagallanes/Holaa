@@ -19,6 +19,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -26,6 +27,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.servicioelectricista.app.ui.navigation.Screens
 import com.servicioelectricista.app.ui.viewmodel.DashboardViewModel
@@ -36,13 +38,13 @@ import androidx.compose.ui.graphics.vector.ImageVector
 
 @Composable
 fun DashboardScreen(
-    navController: androidx.navigation.compose.NavHostController,
+    navController: androidx.navigation.NavHostController,
     viewModel: DashboardViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
-    val uiState by viewModel.uiState
+    val uiState by viewModel.uiState.collectAsState()
 
-    val appName = stringResource(id = com.servicioelectricista.app.R.string.app_name, context = context)
+    val appName = stringResource(id = com.servicioelectricista.app.R.string.app_name)
 
     Scaffold(
         topBar = {
@@ -52,7 +54,7 @@ fun DashboardScreen(
                     IconButton(onClick = { navController.navigate(Screens.Perfil) }) {
                         Icon(
                             imageVector = Icons.Default.AccountCircle,
-                            contentDescription = stringResource(id = com.servicioelectricista.app.R.string.perfil, context = context)
+                            contentDescription = stringResource(id = com.servicioelectricista.app.R.string.perfil)
                         )
                     }
                 }
@@ -63,13 +65,13 @@ fun DashboardScreen(
             modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp)
         ) {
             Text(
-                text = stringResource(id = com.servicioelectricista.app.R.string.panel, context = context),
+                text = stringResource(id = com.servicioelectricista.app.R.string.panel),
                 style = androidx.compose.material3.TextStyle(
                     fontSize = 28.sp, fontWeight = FontWeight.Bold
                 )
             )
             Text(
-                text = stringResource(id = com.servicioelectricista.app.R.string.resumen_dia, context = context),
+                text = stringResource(id = com.servicioelectricista.app.R.string.resumen_dia),
                 style = MaterialTheme.typography.body,
                 modifier = Modifier.padding(bottom = 16.dp)
             )
@@ -79,19 +81,19 @@ fun DashboardScreen(
                 horizontalArrangement = androidx.compose.foundation.layout.Arrangement.SpaceBetween
             ) {
                 ResumenTarjeta(
-                    titulo = stringResource(id = com.servicioelectricista.app.R.string.citas_hoy, context = context),
+                    titulo = stringResource(id = com.servicioelectricista.app.R.string.citas_hoy),
                     valor = uiState.citasHoy.size.toString(),
                     icon = Icons.Default.CalendarToday,
                     color = MaterialTheme.colorScheme.primary
                 )
                 ResumenTarjeta(
-                    titulo = stringResource(id = com.servicioelectricista.app.R.string.pendientes, context = context),
+                    titulo = stringResource(id = com.servicioelectricista.app.R.string.pendientes),
                     valor = uiState.citasPendientes.toString(),
                     icon = Icons.Default.AccessTime,
                     color = MaterialTheme.colorScheme.secondary
                 )
                 ResumenTarjeta(
-                    titulo = stringResource(id = com.servicioelectricista.app.R.string.ingresos_mes, context = context),
+                    titulo = stringResource(id = com.servicioelectricista.app.R.string.ingresos_mes),
                     valor = "${
                         java.text.NumberFormat.getCurrencyInstance(java.util.Locale.getDefault())
                             .format(uiState.ingresosMes)
@@ -102,14 +104,14 @@ fun DashboardScreen(
             }
 
             Text(
-                text = stringResource(id = com.servicioelectricista.app.R.string.citas_hoy_lista, context = context),
+                text = stringResource(id = com.servicioelectricista.app.R.string.citas_hoy_lista),
                 style = MaterialTheme.typography.h2,
                 modifier = Modifier.padding(top = 24.dp, bottom = 8.dp)
             )
 
             if (uiState.citasHoy.isEmpty()) {
                 Text(
-                    text = stringResource(id = com.servicioelectricista.app.R.string.sin_citas_hoy, context = context),
+                    text = stringResource(id = com.servicioelectricista.app.R.string.sin_citas_hoy),
                     style = MaterialTheme.typography.body,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -136,14 +138,14 @@ fun DashboardScreen(
                     onClick = { navController.navigate(Screens.Citas) },
                     modifier = Modifier.weight(1f)
                 ) {
-                    Text(text = stringResource(id = com.servicioelectricista.app.R.string.ver_todas_citas, context = context))
+                    Text(text = stringResource(id = com.servicioelectricista.app.R.string.ver_todas_citas))
                 }
                 Button(
                     onClick = { navController.navigate(Screens.Servicios) },
                     colors = ButtonDefaults.outlinedButtonColors(),
                     modifier = Modifier.weight(1f).padding(start = 8.dp)
                 ) {
-                    Text(text = stringResource(id = com.servicioelectricista.app.R.string.gestionar_servicios, context = context))
+                    Text(text = stringResource(id = com.servicioelectricista.app.R.string.gestionar_servicios))
                 }
             }
         }

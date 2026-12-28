@@ -16,10 +16,11 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonGroup
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,24 +38,24 @@ import androidx.compose.material.icons.filled.List as ListIcon
 
 @Composable
 fun CitasScreen(
-    navController: androidx.navigation.compose.NavHostController,
+    navController: androidx.navigation.NavHostController,
     viewModel: CitasViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
-    val uiState by viewModel.uiState
+    val uiState by viewModel.uiState.collectAsState()
 
-    val strCitas = stringResource(id = com.servicioelectricista.app.R.string.citas, context = context)
-    val strServicios = stringResource(id = com.servicioelectricista.app.R.string.servicios, context = context)
-    val strNuevoCliente = stringResource(id = com.servicioelectricista.app.R.string.nuevo_cliente, context = context)
-    val strAgenda = stringResource(id = com.servicioelectricista.app.R.string.agenda, context = context)
-    val strTodas = stringResource(id = com.servicioelectricista.app.R.string.todas, context = context)
-    val strPendientes = stringResource(id = com.servicioelectricista.app.R.string.pendientes, context = context)
-    val strAceptadas = stringResource(id = com.servicioelectricista.app.R.string.aceptadas, context = context)
-    val strCompletadas = stringResource(id = com.servicioelectricista.app.R.string.completadas, context = context)
-    val strSinCitas = stringResource(id = com.servicioelectricista.app.R.string.sin_citas, context = context)
-    val strAceptar = stringResource(id = com.servicioelectricista.app.R.string.aceptar, context = context)
-    val strCompletar = stringResource(id = com.servicioelectricista.app.R.string.completar, context = context)
-    val strCancelar = stringResource(id = com.servicioelectricista.app.R.string.cancelar, context = context)
+    val strCitas = stringResource(id = com.servicioelectricista.app.R.string.citas)
+    val strServicios = stringResource(id = com.servicioelectricista.app.R.string.servicios)
+    val strNuevoCliente = stringResource(id = com.servicioelectricista.app.R.string.nuevo_cliente)
+    val strAgenda = stringResource(id = com.servicioelectricista.app.R.string.agenda)
+    val strTodas = stringResource(id = com.servicioelectricista.app.R.string.todas)
+    val strPendientes = stringResource(id = com.servicioelectricista.app.R.string.pendientes)
+    val strAceptadas = stringResource(id = com.servicioelectricista.app.R.string.aceptadas)
+    val strCompletadas = stringResource(id = com.servicioelectricista.app.R.string.completadas)
+    val strSinCitas = stringResource(id = com.servicioelectricista.app.R.string.sin_citas)
+    val strAceptar = stringResource(id = com.servicioelectricista.app.R.string.aceptar)
+    val strCompletar = stringResource(id = com.servicioelectricista.app.R.string.completar)
+    val strCancelar = stringResource(id = com.servicioelectricista.app.R.string.cancelar)
 
     Scaffold(
         topBar = {
@@ -88,7 +89,7 @@ fun CitasScreen(
                 style = androidx.compose.material3.TextStyle(fontSize = 28.sp, fontWeight = FontWeight.Bold)
             )
 
-            SegmentedButtonGroup(
+            SingleChoiceSegmentedButtonRow(
                 selectedValue = uiState.filtroEstado,
                 onValueChange = { viewModel.cambiarFiltro(it) },
                 modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)

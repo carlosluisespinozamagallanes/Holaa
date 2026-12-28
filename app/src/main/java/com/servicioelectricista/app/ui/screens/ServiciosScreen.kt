@@ -16,6 +16,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -23,6 +24,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.servicioelectricista.app.ui.navigation.Screens
 import com.servicioelectricista.app.ui.viewmodel.ServiciosViewModel
@@ -33,13 +35,13 @@ import androidx.compose.material.icons.filled.List as ListIcon
 
 @Composable
 fun ServiciosScreen(
-    navController: androidx.navigation.compose.NavHostController,
+    navController: androidx.navigation.NavHostController,
     viewModel: ServiciosViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
-    val uiState by viewModel.uiState
+    val uiState by viewModel.uiState.collectAsState()
 
-    val strServicios = stringResource(id = com.servicioelectricista.app.R.string.servicios, context = context)
+    val strServicios = stringResource(id = com.servicioelectricista.app.R.string.servicios)
 
     Scaffold(
         topBar = {
@@ -49,7 +51,7 @@ fun ServiciosScreen(
                     IconButton(onClick = { navController.navigate("${Screens.ServicioForm}/0") }) {
                         Icon(
                             imageVector = Icons.Default.Add,
-                            contentDescription = stringResource(id = com.servicioelectricista.app.R.string.nuevo_servicio, context = context)
+                            contentDescription = stringResource(id = com.servicioelectricista.app.R.string.nuevo_servicio)
                         )
                     }
                 }
@@ -62,14 +64,14 @@ fun ServiciosScreen(
             ) {
                 Icon(
                     imageVector = Icons.Default.Add,
-                    contentDescription = stringResource(id = com.servicioelectricista.app.R.string.nuevo_servicio, context = context)
+                    contentDescription = stringResource(id = com.servicioelectricista.app.R.string.nuevo_servicio)
                 )
             }
         }
     ) { padding ->
         Column(modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp)) {
             Text(
-                text = stringResource(id = com.servicioelectricista.app.R.string.catalogo_servicios, context = context),
+                text = stringResource(id = com.servicioelectricista.app.R.string.catalogo_servicios),
                 style = androidx.compose.material3.TextStyle(fontSize = 28.sp, fontWeight = FontWeight.Bold)
             )
 
@@ -84,7 +86,7 @@ fun ServiciosScreen(
 
                 if (uiState.servicios.isEmpty()) {
                     Text(
-                        text = stringResource(id = com.servicioelectricista.app.R.string.sin_servicios, context = context),
+                        text = stringResource(id = com.servicioelectricista.app.R.string.sin_servicios),
                         style = MaterialTheme.typography.body,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.align(alignment = Alignment.CenterHorizontally).padding(top = 24.dp)

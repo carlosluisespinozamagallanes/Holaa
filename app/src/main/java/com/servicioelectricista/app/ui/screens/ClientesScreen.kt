@@ -16,6 +16,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -23,6 +24,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.servicioelectricista.app.ui.navigation.Screens
 import com.servicioelectricista.app.ui.viewmodel.ClientesViewModel
@@ -33,16 +35,16 @@ import androidx.compose.material.icons.filled.People as PeopleIcon
 
 @Composable
 fun ClientesScreen(
-    navController: androidx.navigation.compose.NavHostController,
+    navController: androidx.navigation.NavHostController,
     viewModel: ClientesViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
-    val uiState by viewModel.uiState
+    val uiState by viewModel.uiState.collectAsState()
 
-    val strClientes = stringResource(id = com.servicioelectricista.app.R.string.clientes, context = context)
-    val strNuevoCliente = stringResource(id = com.servicioelectricista.app.R.string.nuevo_cliente, context = context)
-    val strListado = stringResource(id = com.servicioelectricista.app.R.string.listado_clientes, context = context)
-    val strSinClientes = stringResource(id = com.servicioelectricista.app.R.string.sin_clientes, context = context)
+    val strClientes = stringResource(id = com.servicioelectricista.app.R.string.clientes)
+    val strNuevoCliente = stringResource(id = com.servicioelectricista.app.R.string.nuevo_cliente)
+    val strListado = stringResource(id = com.servicioelectricista.app.R.string.listado_clientes)
+    val strSinClientes = stringResource(id = com.servicioelectricista.app.R.string.sin_clientes)
 
     Scaffold(
         topBar = {

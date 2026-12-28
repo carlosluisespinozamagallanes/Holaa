@@ -8,7 +8,6 @@ import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.readonly
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
@@ -44,7 +43,7 @@ fun ServicioElectricistaTheme(
 fun ElectricistaSurface(content: @Composable () -> Unit) {
     // colorScheme leído fuera de callbacks, aquí en la composición.
     val color = MaterialTheme.colorScheme.surface
-    androidx.compose.foundation.background.Background(color = color) {
+    androidx.compose.material3.Surface(color = color) {
         content()
     }
 }
