@@ -24,7 +24,7 @@ class LoginViewModel @Inject constructor(
     data class LoginUiState(
         val nombre: String = "",
         val telefono: String = "",
-        val email: String? = null,
+        val email: String = "",
         val especialidades: String = "",
         val zonaCobertura: String = "",
         val tarifaHora: String = "",
@@ -35,7 +35,7 @@ class LoginViewModel @Inject constructor(
 
     fun onNombreChanged(text: String) = _uiState.update { it.copy(nombre = text) }
     fun onTelefonoChanged(text: String) = _uiState.update { it.copy(telefono = text) }
-    fun onEmailChanged(text: String) = _uiState.update { it.copy(email = text.ifBlank { null }) }
+    fun onEmailChanged(text: String) = _uiState.update { it.copy(email = text.trim()) }
     fun onEspecialidadesChanged(text: String) = _uiState.update { it.copy(especialidades = text) }
     fun onZonaCoberturaChanged(text: String) = _uiState.update { it.copy(zonaCobertura = text) }
     fun onTarifaHoraChanged(text: String) = _uiState.update { it.copy(tarifaHora = text) }

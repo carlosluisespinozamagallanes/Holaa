@@ -25,8 +25,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.servicioelectricista.app.ui.navigation.Screens
 import com.servicioelectricista.app.ui.viewmodel.ClienteFormViewModel
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.Save
+import androidx.compose.material.icons.Icons
 
 @Composable
 fun ClienteFormScreen(
@@ -48,7 +47,7 @@ fun ClienteFormScreen(
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
                         Icon(
-                            imageVector = ArrowBack,
+                            imageVector = Icons.Default.ArrowBack,
                             contentDescription = null
                         )
                     }
@@ -56,7 +55,7 @@ fun ClienteFormScreen(
                 actions = {
                     IconButton(onClick = { viewModel.guardar() }) {
                         Icon(
-                            imageVector = Save,
+                            imageVector = Icons.Default.Save,
                             contentDescription = stringResource(id = com.servicioelectricista.app.R.string.guardar)
                         )
                     }
