@@ -12,7 +12,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -35,8 +34,6 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.servicioelectricista.app.ui.navigation.Screens
 import com.servicioelectricista.app.ui.viewmodel.CitaDetailViewModel
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack as ArrowBackIcon
-import androidx.compose.material.icons.filled.Payment as PaymentIcon
 import androidx.compose.material.icons.filled.AccessTime as AccessTimeIcon
 
 @Composable
@@ -73,7 +70,7 @@ fun CitaDetailScreen(
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
                         Icon(
-                            imageVector = ArrowBackIcon,
+                            imageVector = Icons.Default.ArrowBack,
                             contentDescription = null
                         )
                     }
@@ -84,8 +81,7 @@ fun CitaDetailScreen(
         Column(modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp)) {
             uiState.cita?.let { detalle ->
                 Card(
-                    modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
-                    elevation = CardDefaults.cardElevation(default = 2.dp)
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(
@@ -128,44 +124,14 @@ fun CitaDetailScreen(
                     modifier = Modifier.padding(bottom = 8.dp)
                 )
 
-                if (detalle.pagos.isEmpty()) {
-                    Text(
-                        text = stringResource(id = com.servicioelectricista.app.R.string.sin_pagos),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                } else {
-                    LazyColumn(
-                        modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)
-                    ) {
-                        items(items = detalle.pagos, key = { it.id }) { pago ->
-                            Row(
-                                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(
-                                    text = pago.monto.toString(),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    modifier = Modifier.weight(1f)
-                                )
-                                Text(
-                                    text = pago.metodo,
-                                    style = MaterialTheme.typography.caption,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                                Text(
-                                    text = pago.estado,
-                                    style = MaterialTheme.typography.caption,
-                                    color = androidx.compose.ui.graphics.Color(0xFF2E7D32)
-                                )
-                            }
-                        }
-                    }
-                }
+                Text(
+                    text = stringResource(id = com.servicioelectricista.app.R.string.sin_pagos),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
 
                 Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    elevation = CardDefaults.cardElevation(default = 1.dp)
+                    modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(text = strPagar, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(bottom = 12.dp))
