@@ -12,6 +12,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -19,6 +21,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.OptIn
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -39,6 +42,7 @@ import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.CheckCircleOutline
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ServiciosScreen(
     navController: androidx.navigation.NavHostController,
@@ -95,7 +99,7 @@ fun ServiciosScreen(
                         text = stringResource(id = com.servicioelectricista.app.R.string.sin_servicios),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 24.dp)
+                        modifier = Modifier.align(alignment = Alignment.CenterHorizontally).padding(top = 24.dp)
                     )
                 } else {
                     LazyColumn(
@@ -116,6 +120,7 @@ fun ServiciosScreen(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ServicioItem(
     servicio: com.servicioelectricista.app.domain.model.Servicio,
@@ -128,13 +133,13 @@ fun ServicioItem(
             .fillMaxWidth()
             .padding(horizontal = 4.dp, vertical = 4.dp)
             .clickable { onClick() },
-        elevation = 1.dp
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         androidx.compose.foundation.layout.Row(
-            modifier = Modifier
+            modifier = androidx.compose.foundation.layout.RowModifier
                 .padding(12.dp)
                 .fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = androidx.compose.foundation.layout.RowScope.Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(text = servicio.nombre, style = MaterialTheme.typography.titleMedium)
@@ -157,7 +162,7 @@ fun ServicioItem(
                     Icon(
                         imageVector = if (servicio.activo) CheckCircle else CheckCircleOutline,
                         contentDescription = null,
-                        tint = if (servicio.activo) MaterialTheme.colorScheme.primary else null
+                        tint = if (servicio.activo) androidx.compose.ui.graphics.Color(0xFF2E7D32) else androidx.compose.ui.graphics.Color(0xFF000000)
                     )
                 }
                 IconButton(onClick = onEliminar) {
@@ -170,4 +175,3 @@ fun ServicioItem(
         }
     }
 }
- 

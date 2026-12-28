@@ -13,7 +13,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -21,6 +23,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.OptIn
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -34,8 +37,11 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.servicioelectricista.app.ui.navigation.Screens
 import com.servicioelectricista.app.ui.viewmodel.CitasViewModel
-import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.List
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Delete
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CitasScreen(
     navController: androidx.navigation.NavHostController,
@@ -64,7 +70,7 @@ fun CitasScreen(
                 actions = {
                     IconButton(onClick = { navController.navigate(Screens.Servicios) }) {
                         Icon(
-                            imageVector = Icons.Default.List,
+                            imageVector = List,
                             contentDescription = strServicios
                         )
                     }
@@ -77,7 +83,7 @@ fun CitasScreen(
                 containerColor = MaterialTheme.colorScheme.primary
             ) {
                 Icon(
-                    imageVector = Icons.Default.Add,
+                    imageVector = Add,
                     contentDescription = strNuevoCliente
                 )
             }
@@ -145,7 +151,7 @@ fun CitasScreen(
                     )
                 } else {
                     LazyColumn(
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWeight()
                     ) {
                         items(items = uiState.citas, key = { it.cita.id }) { citaDetalle ->
                             CitaItemAdmin(
@@ -168,6 +174,7 @@ fun CitasScreen(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CitaItemAdmin(
     context: android.content.Context,
@@ -186,6 +193,7 @@ fun CitaItemAdmin(
             .fillMaxWidth()
             .padding(horizontal = 4.dp, vertical = 4.dp)
             .clickable { onClick() },
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
         androidx.compose.foundation.layout.Row(
             modifier = Modifier
@@ -235,7 +243,7 @@ fun CitaItemAdmin(
                 }
                 IconButton(onClick = onEliminar) {
                     Icon(
-                        imageVector = Icons.Default.Delete,
+                        imageVector = Delete,
                         contentDescription = null
                     )
                 }
@@ -243,4 +251,3 @@ fun CitaItemAdmin(
         }
     }
 }
- 

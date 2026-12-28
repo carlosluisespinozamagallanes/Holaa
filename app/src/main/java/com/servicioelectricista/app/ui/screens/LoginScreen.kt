@@ -10,12 +10,15 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.OptIn
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -25,18 +28,17 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavHostController
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.servicioelectricista.app.ui.navigation.Screens
 import com.servicioelectricista.app.ui.viewmodel.LoginViewModel
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LoginScreen(navController: androidx.navigation.NavHostController) {
     val context = LocalContext.current
     val viewModel: LoginViewModel = hiltViewModel()
     val uiState by viewModel.uiState.collectAsState()
 
-    // Regla: stringResource y colorScheme leídos fuera de callbacks.
     val appName = stringResource(id = com.servicioelectricista.app.R.string.app_name)
     val color = MaterialTheme.colorScheme
 
@@ -68,7 +70,7 @@ fun LoginScreen(navController: androidx.navigation.NavHostController) {
                 modifier = Modifier.padding(bottom = 24.dp)
             )
 
-            Card(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+            Card(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp), elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)) {
                 Column(modifier = Modifier.padding(20.dp)) {
                     Text(
                         text = stringResource(id = com.servicioelectricista.app.R.string.perfil_electricista),
@@ -90,7 +92,7 @@ fun LoginScreen(navController: androidx.navigation.NavHostController) {
                         modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)
                     )
                     TextField(
-                        value = uiState.email ?: "",
+                        value = uiState.email,
                         onValueChange = { viewModel.onEmailChanged(it) },
                         label = { Text(stringResource(id = com.servicioelectricista.app.R.string.email)) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),

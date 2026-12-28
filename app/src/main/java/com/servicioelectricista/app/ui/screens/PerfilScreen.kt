@@ -1,12 +1,16 @@
 package com.servicioelectricista.app.ui.screens
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.fillMaxWeight
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -16,20 +20,21 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.OptIn
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavHostController
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.servicioelectricista.app.ui.navigation.Screens
 import com.servicioelectricista.app.ui.viewmodel.PerfilViewModel
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack as ArrowBackIcon
-import androidx.compose.material.icons.filled.Save as SaveIcon
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.Save
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PerfilScreen(
     navController: androidx.navigation.NavHostController,
@@ -47,7 +52,7 @@ fun PerfilScreen(
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
                         Icon(
-                            imageVector = Icons.Default.ArrowBack,
+                            imageVector = ArrowBack,
                             contentDescription = null
                         )
                     }
@@ -55,7 +60,7 @@ fun PerfilScreen(
                 actions = {
                     IconButton(onClick = { viewModel.guardar() }) {
                         Icon(
-                            imageVector = Icons.Default.Save,
+                            imageVector = Save,
                             contentDescription = stringResource(id = com.servicioelectricista.app.R.string.guardar)
                         )
                     }
@@ -65,7 +70,7 @@ fun PerfilScreen(
     ) { padding ->
         Column(modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp).fillMaxWeight()) {
             uiState.electricista?.let { e ->
-                Card(modifier = Modifier.fillMaxWidth(), elevation = 1.dp) {
+                Card(modifier = Modifier.fillMaxWidth(), elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(
                             text = stringResource(id = com.servicioelectricista.app.R.string.datos_electricista),
@@ -114,7 +119,7 @@ fun PerfilScreen(
                         ) {
                             Text(
                                 text = stringResource(id = com.servicioelectricista.app.R.string.disponible),
-                                style = MaterialTheme.typography.body,
+                                style = MaterialTheme.typography.bodyMedium,
                                 modifier = Modifier.weight(1f)
                             )
                             Switch(
@@ -126,7 +131,7 @@ fun PerfilScreen(
                             Text(text = it, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(top = 8.dp))
                         }
                         uiState.mensaje?.let {
-                            Text(text = it, style = MaterialTheme.typography.caption, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 8.dp))
+                            Text(text = it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 8.dp))
                         }
                     }
                 }

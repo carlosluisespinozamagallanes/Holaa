@@ -12,7 +12,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -20,6 +22,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.OptIn
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -32,8 +35,11 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.servicioelectricista.app.ui.navigation.Screens
 import com.servicioelectricista.app.ui.viewmodel.ClientesViewModel
-import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.People
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ClientesScreen(
     navController: androidx.navigation.NavHostController,
@@ -54,7 +60,7 @@ fun ClientesScreen(
                 actions = {
                     IconButton(onClick = { navController.navigate("${Screens.ClienteForm}/0") }) {
                         Icon(
-                            imageVector = Icons.Default.People,
+                            imageVector = People,
                             contentDescription = strNuevoCliente
                         )
                     }
@@ -67,7 +73,7 @@ fun ClientesScreen(
                 containerColor = MaterialTheme.colorScheme.primary
             ) {
                 Icon(
-                    imageVector = Icons.Default.Add,
+                    imageVector = Add,
                     contentDescription = strNuevoCliente
                 )
             }
@@ -94,7 +100,7 @@ fun ClientesScreen(
                     )
                 } else {
                     LazyColumn(
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWeight()
                     ) {
                         items(items = uiState.clientes, key = { it.id }) { cliente ->
                             ClienteItem(
@@ -110,6 +116,7 @@ fun ClientesScreen(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ClienteItem(
     cliente: com.servicioelectricista.app.domain.model.Cliente,
@@ -121,7 +128,7 @@ fun ClienteItem(
             .fillMaxWidth()
             .padding(horizontal = 4.dp, vertical = 4.dp)
             .clickable { onClick() },
-        elevation = 1.dp
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         androidx.compose.foundation.layout.Row(
             modifier = Modifier
@@ -149,7 +156,7 @@ fun ClienteItem(
             ) {
                 IconButton(onClick = onEliminar) {
                     Icon(
-                        imageVector = Icons.Default.Delete,
+                        imageVector = Delete,
                         contentDescription = null
                     )
                 }
@@ -157,4 +164,3 @@ fun ClienteItem(
         }
     }
 }
- 
