@@ -1,8 +1,10 @@
 package com.servicioelectricista.app.ui.screens
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.fillMaxWeight
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -23,16 +25,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavHostController
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.servicioelectricista.app.ui.navigation.Screens
 import com.servicioelectricista.app.ui.viewmodel.ServiciosViewModel
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add as AddIcon
-import androidx.compose.material.icons.filled.Delete as DeleteIcon
-import androidx.compose.material.icons.filled.List as ListIcon
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.List
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.CheckCircleOutline
 
 @Composable
 fun ServiciosScreen(
@@ -73,12 +78,12 @@ fun ServiciosScreen(
         Column(modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp).fillMaxWeight()) {
             Text(
                 text = stringResource(id = com.servicioelectricista.app.R.string.catalogo_servicios),
-                style = androidx.compose.material3.TextStyle(fontSize = 28.sp, fontWeight = FontWeight.Bold)
+                style = TextStyle(fontSize = 28.sp, fontWeight = FontWeight.Bold)
             )
 
             if (uiState.isLoading) {
                 androidx.compose.material3.CircularProgressIndicator(
-                    modifier = Modifier.align(alignment = Alignment.Center)
+                    modifier = Modifier.fillMaxWidth()
                 )
             } else {
                 uiState.mensaje?.let {
@@ -88,13 +93,13 @@ fun ServiciosScreen(
                 if (uiState.servicios.isEmpty()) {
                     Text(
                         text = stringResource(id = com.servicioelectricista.app.R.string.sin_servicios),
-                        style = MaterialTheme.typography.body,
+                        style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.align(alignment = Alignment.CenterHorizontally).padding(top = 24.dp)
+                        modifier = Modifier.padding(top = 24.dp)
                     )
                 } else {
                     LazyColumn(
-                        modifier = Modifier.fillMaxWeight(1f)
+                        modifier = Modifier.fillMaxWeight()
                     ) {
                         items(items = uiState.servicios, key = { it.id }) { servicio ->
                             ServicioItem(
@@ -126,22 +131,22 @@ fun ServicioItem(
         elevation = 1.dp
     ) {
         androidx.compose.foundation.layout.Row(
-            modifier = androidx.compose.foundation.layout.RowModifier
+            modifier = Modifier
                 .padding(12.dp)
                 .fillMaxWidth(),
-            verticalAlignment = androidx.compose.foundation.layout.RowScope.Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(text = servicio.nombre, style = MaterialTheme.typography.titleMedium)
                 Text(
                     text = servicio.descripcion,
-                    style = MaterialTheme.typography.body,
+                    style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1
                 )
                 Text(
                     text = "${servicio.precioBase.toString()} · ${servicio.duracionMinutos} min",
-                    style = MaterialTheme.typography.caption
+                    style = MaterialTheme.typography.bodySmall
                 )
             }
             Row(
@@ -150,14 +155,14 @@ fun ServicioItem(
             ) {
                 IconButton(onClick = onToggle) {
                     Icon(
-                        imageVector = if (servicio.activo) Icons.Default.CheckCircle else Icons.Default.CheckCircleOutline,
+                        imageVector = if (servicio.activo) CheckCircle else CheckCircleOutline,
                         contentDescription = null,
-                        tint = if (servicio.activo) androidx.compose.ui.graphics.Color(0xFF2E7D32) else null
+                        tint = if (servicio.activo) MaterialTheme.colorScheme.primary else null
                     )
                 }
                 IconButton(onClick = onEliminar) {
                     Icon(
-                        imageVector = Icons.Default.Delete,
+                        imageVector = Delete,
                         contentDescription = null
                     )
                 }

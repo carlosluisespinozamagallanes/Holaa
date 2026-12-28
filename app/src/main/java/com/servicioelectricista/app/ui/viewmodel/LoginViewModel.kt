@@ -24,7 +24,7 @@ class LoginViewModel @Inject constructor(
     data class LoginUiState(
         val nombre: String = "",
         val telefono: String = "",
-        val email: String = "",
+        val email: String? = null,
         val especialidades: String = "",
         val zonaCobertura: String = "",
         val tarifaHora: String = "",
