@@ -34,7 +34,9 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.servicioelectricista.app.ui.navigation.Screens
 import com.servicioelectricista.app.ui.viewmodel.CitasViewModel
-import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.List
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Delete
 
 @Composable
 fun CitasScreen(
@@ -64,7 +66,7 @@ fun CitasScreen(
                 actions = {
                     IconButton(onClick = { navController.navigate(Screens.Servicios) }) {
                         Icon(
-                            imageVector = Icons.Default.List,
+                            imageVector = List,
                             contentDescription = strServicios
                         )
                     }
@@ -77,13 +79,13 @@ fun CitasScreen(
                 containerColor = MaterialTheme.colorScheme.primary
             ) {
                 Icon(
-                    imageVector = Icons.Default.Add,
+                    imageVector = Add,
                     contentDescription = strNuevoCliente
                 )
             }
         }
     ) { padding ->
-        Column(modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp)) {
+        Column(modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp).fillMaxWeight()) {
             Text(
                 text = strAgenda,
                 style = TextStyle(fontSize = 28.sp, fontWeight = FontWeight.Bold)
@@ -141,7 +143,7 @@ fun CitasScreen(
                         text = strSinCitas,
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.align(alignment = Alignment.CenterHorizontally).padding(top = 24.dp)
+                        modifier = Modifier.padding(top = 24.dp)
                     )
                 } else {
                     LazyColumn(
@@ -191,7 +193,7 @@ fun CitaItemAdmin(
             modifier = Modifier
                 .padding(12.dp)
                 .fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = androidx.compose.foundation.layout.RowScope.Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(text = cita.clienteNombre, style = MaterialTheme.typography.titleMedium)
@@ -235,7 +237,7 @@ fun CitaItemAdmin(
                 }
                 IconButton(onClick = onEliminar) {
                     Icon(
-                        imageVector = Icons.Default.Delete,
+                        imageVector = Delete,
                         contentDescription = null
                     )
                 }
