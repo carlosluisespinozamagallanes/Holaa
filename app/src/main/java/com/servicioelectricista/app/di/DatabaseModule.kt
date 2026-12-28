@@ -8,6 +8,7 @@ import com.servicioelectricista.app.data.local.dao.ClienteDao
 import com.servicioelectricista.app.data.local.dao.ElectricistaDao
 import com.servicioelectricista.app.data.local.dao.PagoDao
 import com.servicioelectricista.app.data.local.dao.ServicioDao
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -20,7 +21,7 @@ object DatabaseModule {
 
     @Provides
     @Singleton
-    fun provideAppDatabase(context: Context): AppDatabase =
+    fun provideAppDatabase(@ApplicationContext context: Context): AppDatabase =
         // Inicialización de Room: se construye la base de datos con
         // fallbackToDestructiveMigration() para evitar cierres al arrancar
         // ante cambios de esquema.
