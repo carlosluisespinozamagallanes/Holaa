@@ -1,5 +1,6 @@
 package com.servicioelectricista.app.ui.navigation
 
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -43,7 +44,7 @@ object Screens {
 fun AppNavigation() {
     val navController = rememberNavController()
     ServicioElectricistaTheme {
-        Scaffold { padding: androidx.compose.ui.unit.PaddingValues ->
+        Scaffold { padding: PaddingValues ->
             NavHost(
                 navController = navController,
                 startDestination = Screens.Login,
