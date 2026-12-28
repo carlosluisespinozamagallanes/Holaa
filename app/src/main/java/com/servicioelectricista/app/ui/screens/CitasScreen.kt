@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxWeight
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -34,9 +35,9 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.servicioelectricista.app.ui.navigation.Screens
 import com.servicioelectricista.app.ui.viewmodel.CitasViewModel
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add as AddIcon
-import androidx.compose.material.icons.filled.Delete as DeleteIcon
-import androidx.compose.material.icons.filled.List as ListIcon
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.List
 
 @Composable
 fun CitasScreen(
@@ -66,7 +67,7 @@ fun CitasScreen(
                 actions = {
                     IconButton(onClick = { navController.navigate(Screens.Servicios) }) {
                         Icon(
-                            imageVector = Icons.Default.List,
+                            imageVector = List,
                             contentDescription = strServicios
                         )
                     }
@@ -79,7 +80,7 @@ fun CitasScreen(
                 containerColor = MaterialTheme.colorScheme.primary
             ) {
                 Icon(
-                    imageVector = Icons.Default.Add,
+                    imageVector = Add,
                     contentDescription = strNuevoCliente
                 )
             }
@@ -91,7 +92,6 @@ fun CitasScreen(
                 style = TextStyle(fontSize = 28.sp, fontWeight = FontWeight.Bold)
             )
 
-            // Filtro de estado usando botones individuales en lugar de SegmentedButtonGroup
             Row(
                 modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
                 horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(4.dp)
@@ -148,7 +148,7 @@ fun CitasScreen(
                     )
                 } else {
                     LazyColumn(
-                        modifier = Modifier.fillMaxWeight(1f)
+                        modifier = Modifier.fillMaxWeight()
                     ) {
                         items(items = uiState.citas, key = { it.cita.id }) { citaDetalle ->
                             CitaItemAdmin(
@@ -189,7 +189,6 @@ fun CitaItemAdmin(
             .fillMaxWidth()
             .padding(horizontal = 4.dp, vertical = 4.dp)
             .clickable { onClick() },
-        elevation = 1.dp
     ) {
         androidx.compose.foundation.layout.Row(
             modifier = androidx.compose.foundation.layout.RowModifier
@@ -239,7 +238,7 @@ fun CitaItemAdmin(
                 }
                 IconButton(onClick = onEliminar) {
                     Icon(
-                        imageVector = Icons.Default.Delete,
+                        imageVector = Delete,
                         contentDescription = null
                     )
                 }

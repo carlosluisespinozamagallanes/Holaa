@@ -2,6 +2,7 @@ package com.servicioelectricista.app.ui.screens
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -20,13 +21,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavHostController
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.servicioelectricista.app.ui.navigation.Screens
 import com.servicioelectricista.app.ui.viewmodel.ClienteFormViewModel
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack as ArrowBackIcon
-import androidx.compose.material.icons.filled.Save as SaveIcon
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.Save
 
 @Composable
 fun ClienteFormScreen(
@@ -48,7 +48,7 @@ fun ClienteFormScreen(
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
                         Icon(
-                            imageVector = Icons.Default.ArrowBack,
+                            imageVector = ArrowBack,
                             contentDescription = null
                         )
                     }
@@ -56,7 +56,7 @@ fun ClienteFormScreen(
                 actions = {
                     IconButton(onClick = { viewModel.guardar() }) {
                         Icon(
-                            imageVector = Icons.Default.Save,
+                            imageVector = Save,
                             contentDescription = stringResource(id = com.servicioelectricista.app.R.string.guardar)
                         )
                     }
@@ -65,7 +65,7 @@ fun ClienteFormScreen(
         }
     ) { padding ->
         Column(modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp)) {
-            Card(modifier = Modifier.fillMaxWidth(), elevation = 1.dp) {
+            Card(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     TextField(
                         value = uiState.nombre,
@@ -112,4 +112,3 @@ fun ClienteFormScreen(
         }
     }
 }
-
