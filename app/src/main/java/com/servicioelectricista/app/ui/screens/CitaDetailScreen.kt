@@ -4,14 +4,15 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.navigation.NavHostController
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -26,8 +27,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.servicioelectricista.app.ui.navigation.Screens
 import com.servicioelectricista.app.ui.viewmodel.CitaDetailViewModel
@@ -45,16 +48,16 @@ fun CitaDetailScreen(
     val context = LocalContext.current
     val uiState = viewModel.uiState.collectAsState().value
 
-    val strDetalle = stringResource(id = com.servicioelectricista.app.R.string.detalle_cita, context = context)
-    val strPagar = stringResource(id = com.servicioelectricista.app.R.string.registrar_pago, context = context)
-    val strMonto = stringResource(id = com.servicioelectricista.app.R.string.monto, context = context)
-    val strMetodo = stringResource(id = com.servicioelectricista.app.R.string.metodo_pago, context = context)
+    val strDetalle = stringResource(id = com.servicioelectricista.app.R.string.detalle_cita)
+    val strPagar = stringResource(id = com.servicioelectricista.app.R.string.registrar_pago)
+    val strMonto = stringResource(id = com.servicioelectricista.app.R.string.monto)
+    val strMetodo = stringResource(id = com.servicioelectricista.app.R.string.metodo_pago)
 
     if (citaId == null) {
         Scaffold(topBar = { TopAppBar(title = { Text(strDetalle) }) }) {
             Text(
-                text = stringResource(id = com.servicioelectricista.app.R.string.cita_no_encontrada, context = context),
-                style = MaterialTheme.typography.body,
+                text = stringResource(id = com.servicioelectricista.app.R.string.cita_no_encontrada),
+                style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.padding(16.dp)
             )
         }
@@ -70,7 +73,7 @@ fun CitaDetailScreen(
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
                         Icon(
-                            imageVector = Icons.Default.ArrowBack,
+                            imageVector = ArrowBackIcon,
                             contentDescription = null
                         )
                     }
@@ -80,11 +83,14 @@ fun CitaDetailScreen(
     ) { padding ->
         Column(modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp)) {
             uiState.cita?.let { detalle ->
-                Card(modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp), elevation = 2.dp) {
+                Card(
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
+                    elevation = CardDefaults.cardElevation(default = 2.dp)
+                ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(
                             text = detalle.clienteNombre,
-                            style = androidx.compose.material3.TextStyle(fontSize = 24.sp, fontWeight = FontWeight.SemiBold)
+                            style = TextStyle(fontSize = 24.sp, fontWeight = FontWeight.SemiBold)
                         )
                         Text(
                             text = detalle.servicioNombre,
@@ -93,7 +99,7 @@ fun CitaDetailScreen(
                         )
                         Text(
                             text = detalle.clienteDireccion,
-                            style = MaterialTheme.typography.body,
+                            style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(top = 4.dp)
                         )
@@ -110,22 +116,22 @@ fun CitaDetailScreen(
                         )
                         Text(
                             text = "Monto: ${detalle.cita.monto.toString()}",
-                            style = MaterialTheme.typography.body,
+                            style = MaterialTheme.typography.bodyMedium,
                             modifier = Modifier.padding(top = 4.dp)
                         )
                     }
                 }
 
                 Text(
-                    text = stringResource(id = com.servicioelectricista.app.R.string.pagos, context = context),
-                    style = MaterialTheme.typography.h2,
+                    text = stringResource(id = com.servicioelectricista.app.R.string.pagos),
+                    style = MaterialTheme.typography.headlineMedium,
                     modifier = Modifier.padding(bottom = 8.dp)
                 )
 
                 if (detalle.pagos.isEmpty()) {
                     Text(
-                        text = stringResource(id = com.servicioelectricista.app.R.string.sin_pagos, context = context),
-                        style = MaterialTheme.typography.body,
+                        text = stringResource(id = com.servicioelectricista.app.R.string.sin_pagos),
+                        style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 } else {
@@ -139,7 +145,7 @@ fun CitaDetailScreen(
                             ) {
                                 Text(
                                     text = pago.monto.toString(),
-                                    style = MaterialTheme.typography.body,
+                                    style = MaterialTheme.typography.bodyMedium,
                                     modifier = Modifier.weight(1f)
                                 )
                                 Text(
@@ -157,7 +163,10 @@ fun CitaDetailScreen(
                     }
                 }
 
-                Card(modifier = Modifier.fillMaxWidth(), elevation = 1.dp) {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    elevation = CardDefaults.cardElevation(default = 1.dp)
+                ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(text = strPagar, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(bottom = 12.dp))
                         TextField(
