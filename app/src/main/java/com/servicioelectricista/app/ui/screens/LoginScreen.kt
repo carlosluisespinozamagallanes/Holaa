@@ -50,7 +50,7 @@ fun LoginScreen(navController: androidx.navigation.NavHostController) {
                 .fillMaxSize()
                 .padding(padding)
                 .padding(24.dp)
-                .fillMaxWeight(),
+                .fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {

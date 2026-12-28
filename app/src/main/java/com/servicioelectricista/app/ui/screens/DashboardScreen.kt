@@ -59,7 +59,7 @@ fun DashboardScreen(
                 actions = {
                     IconButton(onClick = { navController.navigate(Screens.Perfil) }) {
                         Icon(
-                            imageVector = Icons.Default.AccountCircle,
+                            imageVector = Icons.Filled.AccountCircle,
                             contentDescription = stringResource(id = com.servicioelectricista.app.R.string.perfil)
                         )
                     }
@@ -89,13 +89,13 @@ fun DashboardScreen(
                 ResumenTarjeta(
                     titulo = stringResource(id = com.servicioelectricista.app.R.string.citas_hoy),
                     valor = uiState.citasHoy.size.toString(),
-                    icon = Icons.Default.CalendarToday,
+                    icon = Icons.Filled.CalendarToday,
                     color = MaterialTheme.colorScheme.primary
                 )
                 ResumenTarjeta(
                     titulo = stringResource(id = com.servicioelectricista.app.R.string.pendientes),
                     valor = uiState.citasPendientes.toString(),
-                    icon = Icons.Default.AccessTime,
+                    icon = Icons.Filled.AccessTime,
                     color = MaterialTheme.colorScheme.secondary
                 )
                 ResumenTarjeta(
@@ -104,7 +104,7 @@ fun DashboardScreen(
                         java.text.NumberFormat.getCurrencyInstance(java.util.Locale.getDefault())
                             .format(uiState.ingresosMes)
                     }",
-                    icon = Icons.Default.AttachMoney,
+                    icon = Icons.Filled.AttachMoney,
                     color = androidx.compose.ui.graphics.Color(0xFF03A9F4)
                 )
             }

@@ -79,7 +79,7 @@ fun ClientesScreen(
             }
         }
     ) { padding ->
-        Column(modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp).fillMaxWeight()) {
+        Column(modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp).fillMaxWidth()) {
             Text(text = strListado, style = TextStyle(fontSize = 28.sp, fontWeight = FontWeight.Bold))
 
             if (uiState.isLoading) {
@@ -100,7 +100,7 @@ fun ClientesScreen(
                     )
                 } else {
                     LazyColumn(
-                        modifier = Modifier.fillMaxWeight()
+                        modifier = Modifier.fillMaxWidth()
                     ) {
                         items(items = uiState.clientes, key = { it.id }) { cliente ->
                             ClienteItem(

@@ -68,7 +68,7 @@ fun ClienteFormScreen(
             )
         }
     ) { padding ->
-        Column(modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp).fillMaxWeight()) {
+        Column(modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp).fillMaxWidth()) {
             Card(modifier = Modifier.fillMaxWidth(), elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     TextField(

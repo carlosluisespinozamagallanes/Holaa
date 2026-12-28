@@ -60,7 +60,7 @@ fun ServiciosScreen(
                 actions = {
                     IconButton(onClick = { navController.navigate("${Screens.ServicioForm}/0") }) {
                         Icon(
-                            imageVector = Icons.Default.Add,
+                            imageVector = Icons.Filled.Add,
                             contentDescription = stringResource(id = com.servicioelectricista.app.R.string.nuevo_servicio)
                         )
                     }
@@ -73,13 +73,13 @@ fun ServiciosScreen(
                 containerColor = MaterialTheme.colorScheme.primary
             ) {
                 Icon(
-                    imageVector = Icons.Default.Add,
+                    imageVector = Icons.Filled.Add,
                     contentDescription = stringResource(id = com.servicioelectricista.app.R.string.nuevo_servicio)
                 )
             }
         }
     ) { padding ->
-        Column(modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp).fillMaxWeight()) {
+        Column(modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp).fillMaxWidth()) {
             Text(
                 text = stringResource(id = com.servicioelectricista.app.R.string.catalogo_servicios),
                 style = TextStyle(fontSize = 28.sp, fontWeight = FontWeight.Bold)
@@ -103,7 +103,7 @@ fun ServiciosScreen(
                     )
                 } else {
                     LazyColumn(
-                        modifier = Modifier.fillMaxWeight()
+                        modifier = Modifier.fillMaxWidth()
                     ) {
                         items(items = uiState.servicios, key = { it.id }) { servicio ->
                             ServicioItem(

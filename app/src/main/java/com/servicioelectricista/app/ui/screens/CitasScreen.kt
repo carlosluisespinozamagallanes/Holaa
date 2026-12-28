@@ -89,7 +89,7 @@ fun CitasScreen(
             }
         }
     ) { padding ->
-        Column(modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp).fillMaxWeight()) {
+        Column(modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp).fillMaxWidth()) {
             Text(
                 text = strAgenda,
                 style = TextStyle(fontSize = 28.sp, fontWeight = FontWeight.Bold)
@@ -151,7 +151,7 @@ fun CitasScreen(
                     )
                 } else {
                     LazyColumn(
-                        modifier = Modifier.fillMaxWeight()
+                        modifier = Modifier.fillMaxWidth()
                     ) {
                         items(items = uiState.citas, key = { it.cita.id }) { citaDetalle ->
                             CitaItemAdmin(
