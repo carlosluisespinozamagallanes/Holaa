@@ -145,7 +145,7 @@ fun CitasScreen(
                     )
                 } else {
                     LazyColumn(
-                        modifier = Modifier.fillMaxWeight()
+                        modifier = Modifier.fillMaxWidth()
                     ) {
                         items(items = uiState.citas, key = { it.cita.id }) { citaDetalle ->
                             CitaItemAdmin(
