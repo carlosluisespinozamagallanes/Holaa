@@ -6,6 +6,11 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.room.TypeConverters
+import com.servicioelectricista.app.data.local.dao.ClienteDao
+import com.servicioelectricista.app.data.local.dao.CitaDao
+import com.servicioelectricista.app.data.local.dao.ElectricistaDao
+import com.servicioelectricista.app.data.local.dao.PagoDao
+import com.servicioelectricista.app.data.local.dao.ServicioDao
 import com.servicioelectricista.app.data.local.entity.ClienteEntity
 import com.servicioelectricista.app.data.local.entity.CitaEntity
 import com.servicioelectricista.app.data.local.entity.ElectricistaEntity
