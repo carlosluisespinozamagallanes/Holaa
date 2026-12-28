@@ -169,7 +169,7 @@ fun ResumenTarjeta(
                 imageVector = icon,
                 contentDescription = null,
                 tint = color,
-                modifier = androidx.compose.foundation.layout.RowScope Modifier.padding(12.dp)
+                modifier = Modifier.padding(12.dp)
             )
             Column(modifier = Modifier.weight(1f).padding(12.dp)) {
                 Text(text = titulo, style = MaterialTheme.typography.caption)
