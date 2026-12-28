@@ -30,10 +30,10 @@ class ServiciosViewModel @Inject constructor(
     }
 
     fun cargar() = viewModelScope.launch {
-        _uiState.update { it.copy(isLoading = true) }
+        _uiState.value = _uiState.value.copy(isLoading = true)
         try {
             val servicios = servicioRepository.getActivos().first()
-            _uiState.update { it.copy(servicios = servicios, isLoading = false) }
+            _uiState.value = _uiState.value.copy(servicios = servicios, isLoading = false)
         } catch (e: Exception) {
             _uiState.value = _uiState.value.copy(mensaje = "Error al cargar servicios", isLoading = false)
         }
