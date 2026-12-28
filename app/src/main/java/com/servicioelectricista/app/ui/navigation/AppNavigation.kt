@@ -47,8 +47,7 @@ fun AppNavigation() {
         Scaffold {
             NavHost(
                 navController = navController,
-                startDestination = Screens.Login,
-                modifier = androidx.compose.ui.Modifier.fillMaxSize()
+                startDestination = Screens.Login
             ) {
                 composable(Screens.Login) { LoginScreen(navController) }
                 composable(Screens.Dashboard) {
